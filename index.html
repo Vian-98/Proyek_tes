@@ -9,128 +9,441 @@
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;height:100vh;overflow:hidden}
-.header{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:#fff;padding:15px 20px;box-shadow:0 2px 10px rgba(0,0,0,.1);z-index:1000}
-.header h1{font-size:24px;margin-bottom:5px}
-.header p{font-size:14px;opacity:.9}
-.container{display:flex;height:calc(100vh - 80px)}
-.sidebar{width:300px;background:#fff;box-shadow:2px 0 10px rgba(0,0,0,.1);overflow-y:auto;padding:20px}
-.sidebar h3{color:#333;margin-bottom:15px;font-size:18px;border-bottom:2px solid #667eea;padding-bottom:8px}
-.layer-item{display:flex;align-items:center;padding:10px;margin-bottom:8px;background:#f8f9fa;border-radius:8px;cursor:pointer;transition:.3s}
-.layer-item:hover{background:#e9ecef;transform:translateX(5px)}
-.layer-item input{width:18px;height:18px;margin-right:10px}
-.layer-color{width:30px;height:20px;border-radius:4px;margin-left:10px}
-.legend{background:#f8f9fa;padding:15px;border-radius:8px;margin-bottom:20px}
-.legend-item{display:flex;align-items:center;margin-bottom:10px;font-size:13px}
-.legend-line{height:3px;width:30px;background:#dc3545;border-radius:3px;margin-right:10px}
-.legend-point{width:20px;height:20px;background:#28a745;border-radius:50%;border:2px solid #fff;box-shadow:0 0 5px rgba(0,0,0,.3);margin-right:10px}
-.legend-polygon{width:30px;height:20px;background:rgba(255,193,7,.4);border:2px solid #ffc107;border-radius:3px;margin-right:10px}
-.info-box{background:#e3f2fd;padding:15px;border-radius:8px;border-left:4px solid #2196f3}
-.info-box h4{color:#1976d2;margin-bottom:8px;font-size:14px}
-.info-box p{font-size:12px;color:#555;line-height:1.6}
-.status-badge{display:inline-block;padding:4px 12px;background:#fff3cd;color:#856404;border-radius:12px;font-size:11px;margin-top:10px}
-#map{flex:1;height:100%}
-.leaflet-popup-content{margin:15px;font-size:13px}
-.popup-title{font-weight:700;font-size:15px;color:#333;margin-bottom:8px}
-.popup-info{color:#666;line-height:1.6}
-button.gps{margin-top:10px;padding:8px 12px;width:100%;border:none;border-radius:6px;background:#2196f3;color:#fff;cursor:pointer;font-size:13px}
-@media(max-width:768px){.sidebar{width:250px}.header h1{font-size:20px}}
+body{font-family:'Inter','Segoe UI',sans-serif;height:100vh;overflow:hidden;background:#f5f7fa}
+
+/* HEADER MODERN */
+.header{
+  background:linear-gradient(135deg,#6366f1 0%,#8b5cf6 50%,#d946ef 100%);
+  color:#fff;padding:16px 24px;
+  box-shadow:0 4px 20px rgba(99,102,241,.25);
+  position:relative;z-index:1001
+}
+.header h1{
+  font-size:22px;font-weight:700;
+  display:flex;align-items:center;gap:10px;
+  letter-spacing:-.5px
+}
+.header p{font-size:13px;opacity:.9;margin-top:4px;font-weight:300}
+
+/* LAYOUT */
+.container{display:flex;height:calc(100vh - 70px);position:relative}
+
+/* SIDEBAR MODERN */
+.sidebar{
+  width:340px;background:#fff;
+  box-shadow:4px 0 24px rgba(0,0,0,.08);
+  overflow-y:auto;overflow-x:hidden;
+  transition:transform .3s cubic-bezier(.4,0,.2,1);
+  position:relative;z-index:1000
+}
+.sidebar.closed{transform:translateX(-100%)}
+
+/* TOGGLE BUTTON */
+.sidebar-toggle{
+  position:absolute;top:20px;left:20px;
+  width:48px;height:48px;
+  background:linear-gradient(135deg,#fff,#f8fafc);
+  border:2px solid #e2e8f0;
+  border-radius:12px;
+  box-shadow:0 4px 16px rgba(0,0,0,.2);
+  cursor:pointer;z-index:999;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .3s;font-size:22px;font-weight:700;
+  color:#1e293b
+}
+.sidebar-toggle:hover{
+  transform:scale(1.1);
+  box-shadow:0 6px 20px rgba(0,0,0,.3);
+  background:linear-gradient(135deg,#6366f1,#8b5cf6);
+  color:#fff;border-color:#6366f1
+}
+.sidebar-toggle:active{transform:scale(.95)}
+
+/* SIDEBAR CONTENT */
+.sidebar-content{padding:20px}
+h3{
+  font-size:15px;font-weight:700;
+  margin:20px 0 12px;color:#1e293b;
+  text-transform:uppercase;letter-spacing:.5px;
+  display:flex;align-items:center;gap:8px
+}
+h3:first-child{margin-top:0}
+
+/* LAYER ITEM MODERN */
+.layer-item{
+  display:flex;align-items:center;
+  background:linear-gradient(135deg,#f8fafc,#f1f5f9);
+  padding:14px 16px;border-radius:12px;
+  margin-bottom:10px;cursor:pointer;
+  border:2px solid transparent;
+  transition:all .3s cubic-bezier(.4,0,.2,1)
+}
+.layer-item:hover{
+  background:linear-gradient(135deg,#e0e7ff,#ddd6fe);
+  border-color:#8b5cf6;
+  transform:translateX(4px)
+}
+.layer-item input{
+  width:20px;height:20px;margin-right:12px;
+  cursor:pointer;accent-color:#8b5cf6
+}
+.layer-item label{
+  flex:1;font-size:14px;font-weight:500;
+  cursor:pointer;color:#334155
+}
+.layer-icon{
+  width:32px;height:24px;border-radius:6px;
+  margin-left:auto;box-shadow:0 2px 4px rgba(0,0,0,.1)
+}
+
+/* LEGEND MODERN */
+.legend{
+  background:linear-gradient(135deg,#fef3c7,#fde68a);
+  padding:16px;border-radius:12px;
+  margin-top:16px;border-left:4px solid #f59e0b
+}
+.legend h4{
+  font-size:13px;color:#92400e;
+  margin-bottom:10px;font-weight:700
+}
+.legend-item{
+  display:flex;align-items:center;gap:10px;
+  margin-bottom:8px;font-size:13px;color:#451a03
+}
+.legend-symbol{
+  width:28px;height:20px;border-radius:4px;
+  box-shadow:0 2px 4px rgba(0,0,0,.1)
+}
+
+/* INFO BOX GLASSMORPHISM */
+.info-box{
+  background:rgba(255,255,255,.7);
+  backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.3);
+  padding:16px;border-radius:16px;
+  margin-top:16px;
+  box-shadow:0 8px 32px rgba(31,38,135,.15)
+}
+.info-box strong{
+  display:block;font-size:14px;color:#1e293b;
+  margin-bottom:8px;display:flex;align-items:center;gap:6px
+}
+.info-box p{font-size:12px;color:#64748b;margin-bottom:10px}
+
+/* BUTTON MODERN */
+button{
+  width:100%;padding:12px;border:none;
+  border-radius:10px;font-size:14px;font-weight:600;
+  cursor:pointer;transition:all .3s;
+  background:linear-gradient(135deg,#6366f1,#8b5cf6);
+  color:#fff;box-shadow:0 4px 12px rgba(99,102,241,.3)
+}
+button:hover{
+  transform:translateY(-2px);
+  box-shadow:0 6px 16px rgba(99,102,241,.4)
+}
+button:active{transform:translateY(0)}
+
+.status{
+  font-size:12px;margin-top:10px;padding:8px 12px;
+  background:#f1f5f9;border-radius:8px;
+  color:#475569;text-align:center;font-weight:500
+}
+
+/* MAP */
+#map{flex:1;position:relative}
+
+/* FLOATING CONTROLS */
+.map-controls{
+  position:absolute;top:90px;right:20px;
+  display:flex;flex-direction:column;gap:10px;
+  z-index:900
+}
+.control-btn{
+  width:48px;height:48px;
+  background:linear-gradient(135deg,#fff,#f8fafc);
+  border:2px solid #e2e8f0;
+  border-radius:12px;cursor:pointer;
+  box-shadow:0 4px 16px rgba(0,0,0,.2);
+  font-size:22px;font-weight:700;
+  transition:all .3s;
+  display:flex;align-items:center;justify-content:center;
+  color:#1e293b
+}
+.control-btn:hover{
+  transform:scale(1.1);
+  box-shadow:0 6px 20px rgba(0,0,0,.3);
+  background:linear-gradient(135deg,#6366f1,#8b5cf6);
+  color:#fff;border-color:#6366f1
+}
+.control-btn:active{transform:scale(.95)}
+
+/* MOBILE RESPONSIVE */
+@media(max-width:768px){
+  .header h1{font-size:18px}
+  .sidebar{
+    width:100%;max-width:90vw;
+    position:fixed;top:70px;left:0;
+    height:calc(100vh - 70px);
+    border-radius:0 16px 16px 0
+  }
+  .sidebar.closed{transform:translateX(-100%)}
+  .sidebar-toggle{
+    left:auto;right:20px;
+    background:linear-gradient(135deg,#6366f1,#8b5cf6);
+    color:#fff;box-shadow:0 4px 16px rgba(99,102,241,.4)
+  }
+  #map{width:100%}
+}
+
+/* ANIMATIONS */
+@keyframes slideIn{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.sidebar-content > *{
+  animation:slideIn .5s ease-out backwards
+}
+.sidebar-content > *:nth-child(1){animation-delay:.1s}
+.sidebar-content > *:nth-child(2){animation-delay:.2s}
+.sidebar-content > *:nth-child(3){animation-delay:.3s}
+.sidebar-content > *:nth-child(4){animation-delay:.4s}
+
+/* CUSTOM SCROLLBAR */
+.sidebar::-webkit-scrollbar{width:6px}
+.sidebar::-webkit-scrollbar-track{background:#f1f5f9}
+.sidebar::-webkit-scrollbar-thumb{
+  background:linear-gradient(135deg,#6366f1,#8b5cf6);
+  border-radius:10px
+}
 </style>
 </head>
 
 <body>
+
 <div class="header">
   <h1>🗺️ Peta Jalur Evakuasi Bencana</h1>
   <p>Sistem Informasi Mitigasi Bencana Berbasis Web GIS</p>
 </div>
 
 <div class="container">
-  <div class="sidebar">
-    <h3>📋 Kontrol Layer</h3>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-content">
+    
+    <h3>📊 Kontrol Layer</h3>
     <div class="layer-item">
       <input type="checkbox" id="layer-jalur" checked>
       <label for="layer-jalur">Jalur Evakuasi</label>
-      <div class="layer-color" style="background:#dc3545;height:3px"></div>
+      <div class="layer-icon" style="background:linear-gradient(90deg,#ef4444,#dc2626);height:4px"></div>
     </div>
     <div class="layer-item">
       <input type="checkbox" id="layer-titik" checked>
-      <label for="layer-titik">Titik Kumpul</label>
-      <div class="layer-color legend-point"></div>
+      <label for="layer-titik">Titik Kumpul Aman</label>
+      <div class="layer-icon" style="background:#22c55e;border-radius:50%"></div>
     </div>
     <div class="layer-item">
       <input type="checkbox" id="layer-zona" checked>
-      <label for="layer-zona">Zona Rawan</label>
-      <div class="layer-color" style="background:rgba(255,193,7,.4);border:2px solid #ffc107"></div>
+      <label for="layer-zona">Zona Rawan Bencana</label>
+      <div class="layer-icon" style="background:rgba(251,191,36,.5);border:2px solid #f59e0b"></div>
     </div>
 
     <div class="legend">
-      <h3>🎨 Legenda</h3>
-      <div class="legend-item"><div class="legend-line"></div>Jalur Evakuasi</div>
-      <div class="legend-item"><div class="legend-point"></div>Titik Kumpul Aman</div>
-      <div class="legend-item"><div class="legend-polygon"></div>Zona Rawan</div>
+      <h4>🎨 Legenda Peta</h4>
+      <div class="legend-item">
+        <div class="legend-symbol" style="background:#ef4444;height:4px"></div>
+        <span>Jalur Evakuasi</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-symbol" style="background:#22c55e;border-radius:50%"></div>
+        <span>Titik Kumpul</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-symbol" style="background:rgba(251,191,36,.5);border:2px solid #f59e0b"></div>
+        <span>Zona Rawan</span>
+      </div>
     </div>
 
     <div class="info-box">
-      <h4>ℹ️ Informasi</h4>
-      <p>Klik objek peta untuk detail.</p>
-      <div class="status-badge">⚠️ Data: Contoh / Siap GeoJSON</div>
-      <button class="gps" id="btn-gps">📍 Tampilkan Lokasi Saya</button>
+      <strong>📍 Lokasi Real-time</strong>
+      <p>Aktifkan GPS untuk mengetahui posisi Anda saat ini</p>
+      <button id="btn-gps">🎯 Aktifkan GPS</button>
+      <div class="status" id="gps-status">Status: Belum Aktif</div>
     </div>
-  </div>
 
-  <div id="map"></div>
+  </div>
+</div>
+
+<!-- TOGGLE SIDEBAR BUTTON -->
+<button class="sidebar-toggle" id="toggle-sidebar">☰</button>
+
+<!-- MAP -->
+<div id="map"></div>
+
+<!-- FLOATING CONTROLS -->
+<div class="map-controls">
+  <button class="control-btn zoom-in-btn" id="zoom-in" title="Perbesar Peta">
+    <span style="font-size:28px;line-height:1">+</span>
+  </button>
+  <button class="control-btn zoom-out-btn" id="zoom-out" title="Perkecil Peta">
+    <span style="font-size:28px;line-height:1">−</span>
+  </button>
+  <button class="control-btn" id="reset-view" title="Reset Posisi">🏠</button>
+</div>
+
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
-const map=L.map('map').setView([-5.4292,105.2625],13);
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
+// INIT MAP
+const map=L.map('map',{zoomControl:false}).setView([-5.4292,105.2625],13);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+  maxZoom:19,attribution:'© OpenStreetMap'
+}).addTo(map);
 
-const layerGroups={
+// LAYER GROUPS
+const group={
   jalur:L.layerGroup().addTo(map),
   titik:L.layerGroup().addTo(map),
   zona:L.layerGroup().addTo(map)
 };
 
-const contohJalur={"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"LineString","coordinates":[[105.2625,-5.4292],[105.265,-5.427],[105.268,-5.425]]},"properties":{"nama":"Jalur Evakuasi Utama","panjang":"1.2 km","jenis":"Primer"}}]};
-const contohTitik={"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"Point","coordinates":[105.268,-5.425]},"properties":{"nama":"Lapangan Saburai","kapasitas":"500 orang","alamat":"Jl. ZA Pagar Alam"}}]};
-const contohZona={"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[105.26,-5.432],[105.264,-5.432],[105.264,-5.428],[105.26,-5.428],[105.26,-5.432]]]},"properties":{"nama":"Zona Rawan Banjir","tingkat":"Tinggi","luas":"2.5 Ha"}}]};
+// DATA CONTOH dengan styling lebih menarik
+const jalurStyle={color:'#ef4444',weight:5,opacity:.9,dashArray:'0',lineJoin:'round'};
+L.polyline([[-5.4292,105.2625],[-5.427,105.265],[-5.425,105.268]],jalurStyle)
+  .bindPopup(`<div style="font-weight:600;margin-bottom:6px">🚶 Jalur Evakuasi Utama</div>
+              <div style="font-size:12px;color:#666">Panjang: ~1.2 km<br>Jenis: Primer</div>`)
+  .addTo(group.jalur);
 
-function loadJalur(g){
-  L.geoJSON(g,{style:{color:'#dc3545',weight:4,opacity:.8},
-  onEachFeature:(f,l)=>l.bindPopup(`<div class="popup-title">${f.properties.nama}</div><div class="popup-info">Panjang: ${f.properties.panjang}<br>Jenis: ${f.properties.jenis}</div>`)
-  }).addTo(layerGroups.jalur);
-}
-function loadTitik(g){
-  L.geoJSON(g,{pointToLayer:(f,ll)=>L.circleMarker(ll,{radius:8,fillColor:'#28a745',color:'#fff',weight:2,fillOpacity:.8}),
-  onEachFeature:(f,l)=>l.bindPopup(`<div class="popup-title">${f.properties.nama}</div><div class="popup-info">Kapasitas: ${f.properties.kapasitas}<br>Alamat: ${f.properties.alamat}</div>`)
-  }).addTo(layerGroups.titik);
-}
-function loadZona(g){
-  L.geoJSON(g,{style:{fillColor:'#ffc107',color:'#ffc107',weight:2,fillOpacity:.4},
-  onEachFeature:(f,l)=>l.bindPopup(`<div class="popup-title">${f.properties.nama}</div><div class="popup-info">Tingkat: ${f.properties.tingkat}<br>Luas: ${f.properties.luas}</div>`)
-  }).addTo(layerGroups.zona);
-}
-loadJalur(contohJalur); loadTitik(contohTitik); loadZona(contohZona);
+const titikStyle={
+  radius:10,fillColor:'#22c55e',color:'#fff',
+  weight:3,fillOpacity:.95,className:'pulse'
+};
+L.circleMarker([-5.425,105.268],titikStyle)
+  .bindPopup(`<div style="font-weight:600;margin-bottom:6px">🏕️ Titik Kumpul Aman</div>
+              <div style="font-size:12px;color:#666">Kapasitas: 500 orang<br>Fasilitas: Lengkap</div>`)
+  .addTo(group.titik);
 
-document.getElementById('layer-jalur').onchange=e=>e.target.checked?map.addLayer(layerGroups.jalur):map.removeLayer(layerGroups.jalur);
-document.getElementById('layer-titik').onchange=e=>e.target.checked?map.addLayer(layerGroups.titik):map.removeLayer(layerGroups.titik);
-document.getElementById('layer-zona').onchange=e=>e.target.checked?map.addLayer(layerGroups.zona):map.removeLayer(layerGroups.zona);
+const zonaStyle={color:'#f59e0b',weight:3,fillColor:'#fbbf24',fillOpacity:.35};
+L.polygon([
+  [-5.432,105.26],[-5.432,105.264],
+  [-5.428,105.264],[-5.428,105.26]
+],zonaStyle)
+  .bindPopup(`<div style="font-weight:600;margin-bottom:6px">⚠️ Zona Rawan Banjir</div>
+              <div style="font-size:12px;color:#666">Tingkat: Tinggi<br>Luas: ~2.5 Ha</div>`)
+  .addTo(group.zona);
 
-let userMarker=null, accCircle=null;
-document.getElementById('btn-gps').onclick=()=>{
-  if(!navigator.geolocation){alert('GPS tidak didukung');return;}
-  navigator.geolocation.getCurrentPosition(p=>{
-    const {latitude,longitude,accuracy}=p.coords;
-    if(userMarker) map.removeLayer(userMarker);
-    if(accCircle) map.removeLayer(accCircle);
-    userMarker=L.marker([latitude,longitude]).addTo(map).bindPopup(`📍 Lokasi Anda<br>Akurasi ±${Math.round(accuracy)} m`).openPopup();
-    accCircle=L.circle([latitude,longitude],{radius:accuracy,color:'#2196f3',fillOpacity:.15}).addTo(map);
-    map.setView([latitude,longitude],16);
-  },()=>alert('Gagal ambil lokasi'),{enableHighAccuracy:true,timeout:10000});
+// TOGGLE LAYERS
+function layerToggle(id,layer){
+  document.getElementById(id).onchange=e=>{
+    e.target.checked?map.addLayer(layer):map.removeLayer(layer)
+  }
+}
+layerToggle('layer-jalur',group.jalur);
+layerToggle('layer-titik',group.titik);
+layerToggle('layer-zona',group.zona);
+
+// SIDEBAR TOGGLE
+const sidebar=document.getElementById('sidebar');
+const toggleBtn=document.getElementById('toggle-sidebar');
+toggleBtn.onclick=()=>{
+  sidebar.classList.toggle('closed');
+  toggleBtn.innerHTML=sidebar.classList.contains('closed')?'☰':'✕';
 };
 
-L.control.scale({imperial:false}).addTo(map);
+// MAP CONTROLS
+document.getElementById('zoom-in').onclick=()=>map.zoomIn();
+document.getElementById('zoom-out').onclick=()=>map.zoomOut();
+document.getElementById('reset-view').onclick=()=>map.setView([-5.4292,105.2625],13);
+
+// GPS TRACKING
+let watchId=null,userMarker=null,accCircle=null;
+const gpsBtn=document.getElementById('btn-gps');
+const gpsStatus=document.getElementById('gps-status');
+
+gpsBtn.onclick=()=>{
+  if(!navigator.geolocation){
+    gpsStatus.innerHTML='❌ GPS tidak didukung di perangkat ini';
+    return;
+  }
+
+  if(watchId){
+    navigator.geolocation.clearWatch(watchId);
+    watchId=null;
+    if(userMarker)map.removeLayer(userMarker);
+    if(accCircle)map.removeLayer(accCircle);
+    gpsStatus.innerHTML='Status: Dimatikan';
+    gpsBtn.innerHTML='🎯 Aktifkan GPS';
+    return;
+  }
+
+  gpsStatus.innerHTML='🔍 Mencari sinyal GPS...';
+  gpsBtn.innerHTML='⏹️ Matikan GPS';
+
+  watchId=navigator.geolocation.watchPosition(p=>{
+    const {latitude,longitude,accuracy}=p.coords;
+    
+    if(userMarker)map.removeLayer(userMarker);
+    if(accCircle)map.removeLayer(accCircle);
+
+    const customIcon=L.divIcon({
+      html:`<div style="width:24px;height:24px;background:#3b82f6;border:4px solid #fff;
+            border-radius:50%;box-shadow:0 4px 12px rgba(59,130,246,.5)"></div>`,
+      iconSize:[24,24],className:''
+    });
+
+    userMarker=L.marker([latitude,longitude],{icon:customIcon})
+      .bindPopup(`<div style="font-weight:600;margin-bottom:6px">📍 Lokasi Anda</div>
+                  <div style="font-size:12px;color:#666">Akurasi: ±${Math.round(accuracy)} meter</div>`)
+      .addTo(map).openPopup();
+
+    accCircle=L.circle([latitude,longitude],{
+      radius:accuracy,color:'#3b82f6',fillColor:'#60a5fa',
+      fillOpacity:.15,weight:2,dashArray:'5,5'
+    }).addTo(map);
+
+    map.setView([latitude,longitude],16);
+    gpsStatus.innerHTML=`✅ GPS Aktif (±${Math.round(accuracy)}m)`;
+  },err=>{
+    gpsStatus.innerHTML='❌ Gagal: '+err.message;
+    watchId=null;
+    gpsBtn.innerHTML='🎯 Aktifkan GPS';
+  },{
+    enableHighAccuracy:true,
+    timeout:20000,
+    maximumAge:0
+  });
+};
+
+// AUTO-CLOSE SIDEBAR ON MOBILE
+if(window.innerWidth<=768){
+  sidebar.classList.add('closed');
+  toggleBtn.innerHTML='☰';
+}
+
+// HANDLE RESIZE - Auto close sidebar saat resize ke mobile
+window.addEventListener('resize',()=>{
+  if(window.innerWidth<=768){
+    sidebar.classList.add('closed');
+    toggleBtn.innerHTML='☰';
+  }else{
+    sidebar.classList.remove('closed');
+    toggleBtn.innerHTML='✕';
+  }
+});
+
+console.log('✅ Peta siap digunakan!');
 </script>
+
+<!-- PULSE ANIMATION CSS -->
+<style>
+@keyframes pulse{
+  0%,100%{transform:scale(1);opacity:1}
+  50%{transform:scale(1.2);opacity:.8}
+}
+.leaflet-marker-icon.pulse{animation:pulse 2s infinite}
+</style>
+
 </body>
 </html>
